@@ -4952,6 +4952,20 @@ html[data-theme="aurora"] select option { background: #101838; color: #f2f5ff; }
   .btn-xs { min-height: 34px; min-width: 34px; }
   .form-input, .filter-select, select { min-height: 40px; }
 }
+/* Icons sat left in the wider icon buttons. */
+.btn-xs, .ptp-row-actions .btn { justify-content: center; }
+/* Themes set the active PTP tab text to gold on a gold gradient, so it was unreadable. */
+html[data-theme] .ptp-tab.active { color: #1a1200 !important; }
+/* Aurora makes the title text transparent for its gradient, which also hid the title icon. */
+html[data-theme="aurora"] .page-title .ico { color: #ffd9a0 !important; -webkit-text-fill-color: #ffd9a0; }
+/* PTP tab bar: no opaque band on the see-through themes, and it must fit a phone. */
+html[data-theme="aurora"] .ptp-tabwrap, html[data-theme="glacier"] .ptp-tabwrap,
+html[data-theme="navy"] .ptp-tabwrap, html[data-theme="indigo"] .ptp-tabwrap { background: transparent !important; backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px); }
+.ptp-tabstrip { max-width: 100%; overflow-x: auto; scrollbar-width: none; }
+.ptp-tabstrip::-webkit-scrollbar { display: none; }
+@media (max-width: 480px) { .ptp-tab { padding: 7px 9px; } }
+/* White label on the bright green start of the Offer chip was ~2.3:1; darker stops give ~4:1. */
+.wa-chip-offer, html[data-theme] .wa-chip-offer { background: linear-gradient(135deg, #0b8f66 0%, #0c8aa0 55%, #2a6fdc 100%) !important; }
 </style>
 </head>
 <body>
@@ -5910,8 +5924,8 @@ html[data-theme="aurora"] select option { background: #101838; color: #f2f5ff; }
       </div>
     </div>
     <!-- Tab bar -->
-    <div style="position:sticky;top:0;z-index:40;background:var(--bg);padding:0 0 12px;margin-bottom:4px">
-      <div style="display:flex;gap:2px;background:var(--surface2);border-radius:var(--radius-md);padding:3px;width:fit-content">
+    <div class="ptp-tabwrap" style="position:sticky;top:0;z-index:40;background:var(--bg);padding:0 0 12px;margin-bottom:4px">
+      <div class="ptp-tabstrip" style="display:flex;gap:2px;background:var(--surface2);border-radius:var(--radius-md);padding:3px;width:fit-content">
         <button class="ptp-tab active" id="ptptab-morning"  onclick="switchPtpHub('morning')"><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="15" r="4"/><line x1="3" y1="21" x2="21" y2="21"/><line x1="12" y1="3" x2="12" y2="7"/><line x1="4.5" y1="9.5" x2="6.5" y2="11"/><line x1="19.5" y1="9.5" x2="17.5" y2="11"/></svg></span> Morning</button>
         <button class="ptp-tab"        id="ptptab-eod"      onclick="switchPtpHub('eod')"><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M20 14.5A8.5 8.5 0 119.5 4 7 7 0 0020 14.5z"/></svg></span> EOD</button>
         <button class="ptp-tab"        id="ptptab-history"  onclick="switchPtpHub('history')"><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="5" width="17" height="15" rx="2"/><line x1="3.5" y1="9.5" x2="20.5" y2="9.5"/><line x1="8" y1="3" x2="8" y2="7"/><line x1="16" y1="3" x2="16" y2="7"/></svg></span> History</button>
