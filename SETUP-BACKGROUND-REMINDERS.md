@@ -27,6 +27,8 @@ function calls a month; the free allowance is far higher, but check your plan's 
 1. Supabase dashboard → **SQL Editor** → **New query**.
 2. Paste the whole of **`supabase/setup.sql`** → **Run**. It should finish with "Success".
 
+3b. Then run **`supabase/upgrade-v2.sql`** the same way. It adds the Diagnostics check and the "Snooze 15m" button.
+
 This locks three new tables so the app's public key cannot read or write them directly. The app can only use three
 checked "doors" (`register_push`, `unregister_push`, `set_push_schedule`).
 
